@@ -48,7 +48,8 @@ const InscriptionPublic = () => {
                 </div>
                 <ManualForm  
                     employe={employe}
-                    dispatch={dispatch}                    
+                    dispatch={dispatch}  
+                    isUpdating={false}                  
                 />
                 <span className="self-start text-sm font-normal text-rouge">NB: tous les champs sont obligatoires</span>
                 {        
