@@ -1,7 +1,8 @@
-import { Dot, MoveRight, X } from "lucide-react";
+import { MoveRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MoonLoader } from "react-spinners";
 import Datepicker from "../date-picker/datepicker";
+import { useExportVisite } from "../../hooks/visites/useFetchVisites";
 
 interface ExportModalProps {
     isOpen: boolean;
@@ -17,10 +18,10 @@ const getPlage = (periode: string) => {
     let fin = now;
 
     if (periode === "Hier") debut = fin = new Date(a, m, j - 1);
-    if (periode === "7 derniers jours") debut = new Date(a, m, j - 6); // aujourd'hui inclus
+    if (periode === "7 derniers jours") debut = new Date(a, m, j - 6);
     if (periode === "Le mois dernier") {
         debut = new Date(a, m - 1, 1);
-        fin = new Date(a, m, 0); // jour 0 = dernier jour du mois précédent
+        fin = new Date(a, m, 0);
     }
     return [debut, fin];
 };
@@ -28,10 +29,10 @@ const getPlage = (periode: string) => {
 
 const ExportModal = ({isOpen, setIsOpen}: ExportModalProps) => {
     const [periode, setPeriode] = useState<string>(PERIODES[0]);
-    const [format, setFormat] = useState<string>("excel");
+    const [format, setFormat] = useState<"xlsx" | "csv">("xlsx");
     const [dateDebut, setDateDebut] = useState<Date | undefined>();
     const [dateFin, setDateFin] = useState<Date | undefined>();
-    const [isLoading, setIsLoading] = useState<boolean>(false);    
+    const { exporter, isPending } = useExportVisite(); 
 
     const choisirPeriode = (p: string) => {
         setPeriode(p);
@@ -108,12 +109,12 @@ const ExportModal = ({isOpen, setIsOpen}: ExportModalProps) => {
                         <span className="text-base text-gris-8 font-medium">Format</span>
                         <div className="w-full flex items-center justify-between space-x-4">
                             <button
-                                onClick={() => setFormat("excel")} 
-                                className={`cursor-pointer p-3 rounded-xl flex flex-1 items-center justify-between transition duration-200 hover:border-bleu-9 ${format === "excel" ? "border-[1.5px] border-bleu-9 bg-bleu-11/20" : "border-[1.5px] border-gris-11"}`}
+                                onClick={() => setFormat("xlsx")} 
+                                className={`cursor-pointer p-3 rounded-xl flex flex-1 items-center justify-between transition duration-200 hover:border-bleu-9 ${format === "xlsx" ? "border-[1.5px] border-bleu-9 bg-bleu-11/20" : "border-[1.5px] border-gris-11"}`}
                             >
                                 <span className="text-sm text-gris-1 font-medium">Excel</span>
-                                <div className={`rounded-full size-4 flex items-center justify-center ${format === "excel" ? "bg-bleu-9" : "border border-gris-11"}`}>
-                                    {format === "excel" && <div className="rounded-full size-1.5 bg-gris-12" />}
+                                <div className={`rounded-full size-4 flex items-center justify-center ${format === "xlsx" ? "bg-bleu-9" : "border border-gris-11"}`}>
+                                    {format === "xlsx" && <div className="rounded-full size-1.5 bg-gris-12" />}
                                 </div>
                             </button>
                             <button
@@ -138,14 +139,15 @@ const ExportModal = ({isOpen, setIsOpen}: ExportModalProps) => {
                         Annuler
                     </button>
                     {        
-                        isLoading ? (
+                        isPending ? (
                             <div className={`py-2 px-4 rounded-xl bg-bleu-9`}>                                                    
                                 <MoonLoader color='#EEEEF0' size={24} />
                             </div>
 
                         ) : (
                             <button
-                                disabled={isLoading}                                     
+                                disabled={isPending} 
+                                onClick={async () => await exporter({format, dateDebut, dateFin})}                                    
                                 className={`py-2 px-4 rounded-xl bg-bleu-9 cursor-pointer text-gris-12 text-base font-medium hover:bg-bleu-8 transion-all duration-200`}
                             >
                                 Exporter                                               
