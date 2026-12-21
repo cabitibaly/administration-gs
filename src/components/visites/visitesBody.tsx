@@ -28,7 +28,7 @@ const VisitesBody = () => {
             <Topbar pathname="Visites" />        
             <div className="px-8 overflow-x-hidden overflow-y-auto h-[85.5vh] w-full flex flex-col items-start justify-start gap-4">
                 <div className="border-t border-gris-6/20 pt-4 w-full shrink-0 flex items-start justify-between space-x-4">
-                    <div className="w-auto flex items-center justify-center gap-4 max-[1136px]:hidden">
+                    <div className="w-auto flex items-center justify-center gap-4">
                         <DropdownEtat etat={etat} setEtat={setEtat} />
                         <Datepicker 
                             date={date}
@@ -131,6 +131,8 @@ const VisitesBody = () => {
                 <ExportModal 
                     isOpen={openExport}
                     setIsOpen={setOpenExport}
+                    url="/visites/export"
+                    entite="visite"
                 />
             }
         </div>

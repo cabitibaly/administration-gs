@@ -1,7 +1,7 @@
 import { ToastContainer } from "react-toastify"
 import Topbar from "../navbar/topbar"
 import { useState } from "react"
-import { Check } from "lucide-react"
+import { Check, Upload } from "lucide-react"
 import EmployeLigne from "../cards/employeLigne"
 import AjouterEmploye from "../modal/ajouterEmploye"
 import { useDebounce } from "../../hooks/debounce/useDebounce"
@@ -9,6 +9,7 @@ import { useFetchEmployes } from "../../hooks/employes/useFetchEmployes"
 import Datepicker from "../date-picker/datepicker"
 import { useOnReachEnd } from "../../hooks/scroll/useOnReachEnd"
 import { MoonLoader } from "react-spinners"
+import ExportModal from "../modal/exportModal"
 
 
 const EmployeBody = () => {
@@ -16,6 +17,7 @@ const EmployeBody = () => {
     const [employeId, setEmployeId] = useState<number | null>(null);
     const [recherche, setRecherche] = useState<string>("")
     const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
+    const [openExport, setOpenExport] = useState<boolean>(false);
     const [date, setDate] = useState<Date | undefined>()
     const debouncedSearch = useDebounce(recherche, 500)
     const { employes, handleLoadMore, hasNextPage, refetch, isLoading } = useFetchEmployes(debouncedSearch.trim() || "", date?.toISOString())
@@ -48,16 +50,25 @@ const EmployeBody = () => {
                                 Réinitialiser
                             </button>                                                                      
                         </div> 
+                    </div>
+                    <div className="flex items-center justify-center space-x-4">
+                        <button 
+                            onClick={() => setOpenExport(!openExport)} 
+                            className="border border-bleu-9 cursor-pointer px-4 py-2 bg-transparent rounded-xl transition duration-200 flex items-center justify-between space-x-3 group hover:bg-bleu-11 hover:border-transparent"
+                        >
+                            <Upload size={18} color="#0C7DEF" strokeWidth={2} className="group-hover:stroke-gris-12" />
+                            <span className="tetx-lg text-bleu-9 font-medium transition duration-200 group-hover:text-gris-12">Exporter</span>
+                        </button>
+                        <button 
+                            onClick={() => {
+                                setEmployeId(null)
+                                setIsOpen(!isOpen)                            
+                            }}
+                            className="cursor-pointer px-4 py-2 bg-bleu-9 rounded-xl tetx-lg text-bleu-12 font-medium transition duration-200 hover:bg-bleu-11"
+                        >
+                            Ajouter
+                        </button>
                     </div> 
-                    <button 
-                        onClick={() => {
-                            setEmployeId(null)
-                            setIsOpen(!isOpen)                            
-                        }}
-                        className="cursor-pointer px-4 py-2 bg-bleu-9 rounded-xl tetx-lg text-bleu-12 font-medium transition duration-200 hover:bg-bleu-11"
-                    >
-                        Ajouter
-                    </button>
                 </div>
                 <div className="border border-bleu-11 w-full flex-1 relative rounded-3xl overflow-x-auto shrink-0">                            
                     {   
@@ -131,6 +142,15 @@ const EmployeBody = () => {
                     setIsOpen={setIsOpen} 
                     employeId={employeId}
                     refetch={refetch}   
+                />
+            }
+            {
+                openExport &&
+                <ExportModal 
+                    isOpen={openExport}
+                    setIsOpen={setOpenExport}
+                    url="/employes/export"
+                    entite="employes"
                 />
             }
         </div>

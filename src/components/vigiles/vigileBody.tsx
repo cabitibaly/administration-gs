@@ -1,7 +1,7 @@
 import { ToastContainer } from "react-toastify"
 import Topbar from "../navbar/topbar"
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Upload } from "lucide-react";
 import VigileLigne from "../cards/vigileLigne";
 import AjouterVigile from "../modal/ajouterVigile";
 import { useFetchVigiles } from "../../hooks/vigiles/useFetchVigile";
@@ -9,6 +9,7 @@ import { useOnReachEnd } from "../../hooks/scroll/useOnReachEnd";
 import { useDebounce } from "../../hooks/debounce/useDebounce";
 import Datepicker from "../date-picker/datepicker";
 import { MoonLoader } from "react-spinners";
+import ExportModal from "../modal/exportModal";
 
 const VigileBody = () => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -16,6 +17,7 @@ const VigileBody = () => {
     const [date, setDate] = useState<Date | undefined>()
     const [vigileId, setVigileId] = useState<number | null>(null);
     const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
+    const [openExport, setOpenExport] = useState<boolean>(false);
     const debouncedSearch = useDebounce(recherche, 500)
     const { vigiles, hasNextPage, handleLoadMore, refetch, isLoading } = useFetchVigiles(debouncedSearch.trim() || "", date?.toISOString())
     const sentinelRef = useOnReachEnd(handleLoadMore, hasNextPage);
@@ -48,15 +50,24 @@ const VigileBody = () => {
                             </button>                                                                      
                         </div>
                     </div>
-                    <button 
-                        onClick={() => {
-                            setIsOpen(!isOpen)
-                            setVigileId(null)
-                        }}
-                        className="cursor-pointer px-4 py-2 bg-bleu-9 rounded-xl tetx-lg text-bleu-12 font-medium transition duration-200 hover:bg-bleu-11"
-                    >
-                        Ajouter
-                    </button>
+                    <div className="flex items-center justify-center space-x-4">
+                        <button 
+                            onClick={() => setOpenExport(!openExport)} 
+                            className="border border-bleu-9 cursor-pointer px-4 py-2 bg-transparent rounded-xl transition duration-200 flex items-center justify-between space-x-3 group hover:bg-bleu-11 hover:border-transparent"
+                        >
+                            <Upload size={18} color="#0C7DEF" strokeWidth={2} className="group-hover:stroke-gris-12" />
+                            <span className="tetx-lg text-bleu-9 font-medium transition duration-200 group-hover:text-gris-12">Exporter</span>
+                        </button>
+                        <button 
+                            onClick={() => {
+                                setIsOpen(!isOpen)
+                                setVigileId(null)
+                            }}
+                            className="cursor-pointer px-4 py-2 bg-bleu-9 rounded-xl tetx-lg text-bleu-12 font-medium transition duration-200 hover:bg-bleu-11"
+                        >
+                            Ajouter
+                        </button>
+                    </div>
                 </div>
                 <div className="border border-bleu-11 w-full h-full relative rounded-3xl overflow-x-auto">                            
                     {                
@@ -130,6 +141,15 @@ const VigileBody = () => {
                     setIsOpen={setIsOpen}  
                     vigileId={vigileId}
                     refetch={refetch}  
+                />
+            }
+            {
+                openExport &&
+                <ExportModal 
+                    isOpen={openExport}
+                    setIsOpen={setOpenExport}
+                    url="/vigiles/export"
+                    entite="vigiles"
                 />
             }
         </div>

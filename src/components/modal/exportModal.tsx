@@ -2,9 +2,11 @@ import { MoveRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MoonLoader } from "react-spinners";
 import Datepicker from "../date-picker/datepicker";
-import { useExportVisite } from "../../hooks/visites/useFetchVisites";
+import { useExport } from "../../hooks/export/useExport";
 
 interface ExportModalProps {
+    url: string;
+    entite: string;
     isOpen: boolean;
     setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
@@ -27,12 +29,12 @@ const getPlage = (periode: string) => {
 };
 
 
-const ExportModal = ({isOpen, setIsOpen}: ExportModalProps) => {
+const ExportModal = ({url, entite, isOpen, setIsOpen}: ExportModalProps) => {
     const [periode, setPeriode] = useState<string>(PERIODES[0]);
     const [format, setFormat] = useState<"xlsx" | "csv">("xlsx");
     const [dateDebut, setDateDebut] = useState<Date | undefined>();
     const [dateFin, setDateFin] = useState<Date | undefined>();
-    const { exporter, isPending } = useExportVisite(); 
+    const { exporter, isPending } = useExport(); 
 
     const choisirPeriode = (p: string) => {
         setPeriode(p);
@@ -61,26 +63,28 @@ const ExportModal = ({isOpen, setIsOpen}: ExportModalProps) => {
                     </button>
                 </div>
                 <div className="px-4 w-full flex flex-col items-center justify-center gap-6">
-                    <div className="w-full flex flex-col items-start justify-start gap-2">
-                        <span className="text-base text-gris-8 font-medium">Période</span>
-                        <div className="border border-gris-11 p-1 overflow-x-auto rounded-xl w-full flex items-center space-x-0.5">
-                            {PERIODES.map((p) => (
-                                <button
-                                    key={p}
-                                    type="button"
-                                    onClick={() => choisirPeriode(p)}
-                                    aria-pressed={periode === p}
-                                    className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-medium transition duration-200 ${
-                                    periode === p
-                                        ? "bg-bleu-9 text-gris-12"
-                                        : "text-gris-1 hover:bg-bleu-9 hover:text-gris-12"
-                                    }`}
-                                >
-                                    {p}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
+                    {   entite !== "employes" && entite !== "vigiles" &&
+                            <div className="w-full flex flex-col items-start justify-start gap-2">
+                                <span className="text-base text-gris-8 font-medium">Période</span>
+                                <div className="border border-gris-11 p-1 overflow-x-auto rounded-xl w-full flex items-center space-x-0.5">
+                                    {PERIODES.map((p) => (
+                                        <button
+                                            key={p}
+                                            type="button"
+                                            onClick={() => choisirPeriode(p)}
+                                            aria-pressed={periode === p}
+                                            className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-medium transition duration-200 ${
+                                            periode === p
+                                                ? "bg-bleu-9 text-gris-12"
+                                                : "text-gris-1 hover:bg-bleu-9 hover:text-gris-12"
+                                            }`}
+                                        >
+                                            {p}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                    }
                     {    
                         periode === PERIODES[PERIODES.length -1] &&
                         
@@ -147,7 +151,7 @@ const ExportModal = ({isOpen, setIsOpen}: ExportModalProps) => {
                         ) : (
                             <button
                                 disabled={isPending} 
-                                onClick={async () => await exporter({format, dateDebut, dateFin})}                                    
+                                onClick={async () => await exporter({url, entite, format, dateDebut, dateFin})}                                    
                                 className={`py-2 px-4 rounded-xl bg-bleu-9 cursor-pointer text-gris-12 text-base font-medium hover:bg-bleu-8 transion-all duration-200`}
                             >
                                 Exporter                                               

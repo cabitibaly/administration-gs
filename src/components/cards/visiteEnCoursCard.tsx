@@ -5,7 +5,7 @@ const VisiteEnCoursCard = () => {
     const { visites } = useFetchVisites(new Date().toISOString(), "EN_COURS")
 
     return (
-        <div className="relative p-2.5 bg-bleu-12 rounded-2xl w-1/2 h-90 flex flex-col items-start justify-start gap-3">
+        <div className="relative p-2.5 bg-bleu-12/50 rounded-2xl w-1/2 h-90 flex flex-col items-start justify-start gap-3">
             <div className="flex items-center justify-center gap-2">
                 <div className="size-8 rounded-full bg-bleu-9 flex items-center justify-center">
                     <TimerIcon className="size-4 aspect-square" />
