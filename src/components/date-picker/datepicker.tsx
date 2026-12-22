@@ -17,7 +17,7 @@ const Datepicker = ({date, setDate}: DatepickerProps) => {
         <>
             <button 
                 popoverTarget={popoverId} 
-                className={`cursor-pointer border border-gris-8/20 bg-gris-11/20 px-3 py-2 w-50 text-base font-normal rounded-xl flex items-center justify-start ${date ? "text-gris-1" : "text-gris-10"}`}
+                className={`cursor-pointer border border-gris-8/20 bg-gris-11/20 px-3 py-2 w-50 text-sm font-normal rounded-lg flex items-center justify-start ${date ? "text-gris-1" : "text-gris-10"}`}
                 style={{ anchorName: anchor } as React.CSSProperties}
             >
                 {date ? date.toLocaleDateString() : "Date..."}

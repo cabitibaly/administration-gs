@@ -45,16 +45,16 @@ const DropdownData = <T,> ({
         <div
             ref={ref}
             onClick={() => setIsOpen(true)}
-            className={`relative bg-gris-11/20 w-full py-3 px-3 rounded-xl flex items-center jusitfy-start ${isOpen ? "border border-gris-8" : ""}`}
+            className={`relative bg-gris-11/30 w-full py-2.5 px-2 rounded-lg flex items-center jusitfy-start ${isOpen ? "border border-gris-8" : ""}`}
         >
             <div className="w-full flex items-center justify-between gap-4">
-                <span className={`cursor-default text-base font-normal ${selectedItem ? "text-gris-1" : "text-gris-10"}`}>
+                <span className={`cursor-default text-sm font-normal ${selectedItem ? "text-gris-1" : "text-gris-10"}`}>
                     {
                         selectedItem ? getLabel(selectedItem) : placeholder
                     }
                 </span>
                 <div className={`size-6 flex items-center justify-center transition duration-200 ${isOpen ? "rotate-180" : ""}`}>
-                    <ChevronDown className="stroke-gris-6 size-6 aspect-square" />
+                    <ChevronDown className="stroke-gris-6 size-4 aspect-square" />
                 </div>
                 {    
                     isOpen &&
@@ -66,7 +66,7 @@ const DropdownData = <T,> ({
                                     onChange={(e) => setRecherche(e.target.value)} 
                                     type="text"
                                     onClick={(e) => e.stopPropagation()}
-                                    className="border border-gris-8/20 rounded-sm w-full p-2 ps-9 text-base text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" placeholder="Recherche..." 
+                                    className="border border-gris-8/20 rounded-sm w-full p-2 ps-9 text-sm text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" placeholder="Recherche..." 
                                 />
                                 <div className="absolute top-0 inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none">
                                     <Search strokeWidth={1.5} size={20} color='#797B86' />
@@ -93,7 +93,7 @@ const DropdownData = <T,> ({
                                                         setIsOpen(false)
                                                         setRecherche("")
                                                     }} 
-                                                    className={`cursor-pointer p-2 rounded-sm w-full text-left text-base text-gris-6 font-normal transition duration-200 hover:bg-gris-10/20 ${isSelected ? "bg-gris-10/20" : ""}`}
+                                                    className={`cursor-pointer p-2 rounded-sm w-full text-left text-sm text-gris-6 font-normal transition duration-200 hover:bg-gris-10/20 ${isSelected ? "bg-gris-10/20" : ""}`}
                                                 >
                                                     {label}
                                                 </button>

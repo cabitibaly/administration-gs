@@ -30,8 +30,8 @@ const EmployeLePlusVisiteCard = ({employes}: EmployeLePlusVisiteProps) => {
                     </button>                    
                 </div>
                 <div className="absolute top-13 border border-bleu-11 rounded-2xl w-[97%] h-73.5 overflow-x-auto">
-                    <table className="rounded-2xl w-full text-base text-left">
-                        <thead className="rounded-2xl text-base text-bleu-9 uppercase">
+                    <table className="rounded-2xl w-full text-sm text-left">
+                        <thead className="rounded-2xl text-sm text-bleu-9 uppercase">
                             <tr className="">
                                 <th scope="col" className="px-6 py-3 font-bold">
                                     Matricule

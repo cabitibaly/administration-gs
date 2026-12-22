@@ -44,26 +44,26 @@ const ImportFile = ({setFile, file}: ImportFormProps) => {
             </div>
             {
                 file.length > 0 &&
-                <div className="p-2 bg-gris-11/10 rounded-2xl w-full flex items-center justify-between gap-2.5">
+                <div className="p-1 bg-gris-11/20 rounded-lg w-full flex items-center justify-between gap-2.5">
                     <div className="flex items-center justify-center gap-2">
                         {
                             file[0].name.split(".").pop() === "xlsx" || file[0].name.split(".").pop() === "xls" 
                             ? (
-                                <ExcelIcon size={40}/>
+                                <ExcelIcon size={32}/>
                             ) : (
-                                <CsvIcon size={40}/>
+                                <CsvIcon size={32}/>
                             )
                         }
-                        <div className="flex flex-col items-start justify-center gap-0.5">
-                            <span className="text-base text-gris-8 font-medium line-clamp-1">{file[0].name}</span>
-                            <span className="text-base text-gris-8/70 font-medium">{octetToKiloBytes(file[0].size)}KB</span>
+                        <div className="flex flex-col items-start justify-center">
+                            <span className="text-sm text-gris-8 font-medium line-clamp-1">{file[0].name}</span>
+                            <span className="text-sm text-gris-8/70 font-medium">{octetToKiloBytes(file[0].size)}KB</span>
                         </div>
                     </div>
                     <button 
                         onClick={() => setFile([])}
                         className="cursor-pointer"
                     >
-                        <X strokeWidth={2} className="size-5 stroke-gris-1"/>
+                        <X strokeWidth={2} className="size-4 stroke-gris-1"/>
                     </button>            
                 </div>
             }

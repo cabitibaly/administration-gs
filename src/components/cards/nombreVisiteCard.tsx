@@ -18,10 +18,10 @@ const NombreVisiteCard = ({isLoading, nombreVisiteParJour}: NombreVisiteCardProp
     return (
         <div className="relative p-2.5 overflow-hidden bg-bleu-12/50 rounded-2xl w-1/2 h-90 flex flex-col items-start justify-start gap-3">
             <div className="flex items-center justify-center gap-2">
-                <div className="size-8 rounded-full bg-bleu-9 flex items-center justify-center">
+                <div className="size-6 rounded-full bg-bleu-9 flex items-center justify-center">
                     <CalendarBlankIcon className="size-4 aspect-square" />
                 </div>
-                <span className="text-xl text-bleu-9 font-medium">Nombre de visites</span>
+                <span className="text-base text-bleu-9 font-medium">Nombre de visites</span>
             </div>                        
             <div className="absolute top-13 w-[97%] h-73.5 overflow-x-auto">
                 {        

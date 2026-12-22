@@ -1,15 +1,22 @@
+// @ts-ignore
+import { Chart } from "chart.js/auto"
+import { Pie } from "react-chartjs-2"
 import { NetworkIcon } from "@phosphor-icons/react"
 import type { DepartementsLePlusVisites } from "../../interfaces/stats";
 import { useState } from "react";
 import { Upload } from "lucide-react";
 import ExportModal from "../modal/exportModal";
+import { MoonLoader } from "react-spinners";
 
 interface DepartementLePlusVisiteProps {
     departements: DepartementsLePlusVisites[];
+    isLoading: boolean;
 }
 
-const DepartementsLePlusVisitesCard = ({departements}: DepartementLePlusVisiteProps) => {
+const DepartementsLePlusVisitesCard = ({departements, isLoading}: DepartementLePlusVisiteProps) => {
     const [openExport, setOpenExport] = useState<boolean>(false);
+    const datasets = departements?.map(item => item.total);
+    const labels = departements?.map(item => item.departement);
 
     return (
         <>
@@ -29,40 +36,35 @@ const DepartementsLePlusVisitesCard = ({departements}: DepartementLePlusVisitePr
                         <span className="tetx-xs text-gris-12 font-medium transition duration-200 group-hover:text-gris-12">Exporter</span>
                     </button>
                 </div>
-                <div className="absolute top-13 border border-bleu-11 rounded-2xl w-[97%] h-73.5 overflow-x-auto">
-                    <table className="rounded-2xl w-full text-base text-left">
-                        <thead className="rounded-2xl text-sm text-bleu-9 uppercase">
-                            <tr className="">
-                                <th scope="col" className="px-6 py-3 font-bold">
-                                    Rang
-                                </th>
-                                <th scope="col" className="px-6 py-3 font-bold">
-                                    département
-                                </th>
-                                <th scope="col" className="px-6 py-3 font-bold">
-                                    Total
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {
-                                departements?.map((departement, index) => (
-                                    <tr key={departement.departement} className="border-t border-bleu-11">
-                                        <th scope="row" className="px-6 py-4 text-gris-1 font-normal">
-                                            {index + 1}
-                                        </th>
-                                        <td className="px-6 py-4 text-gris-1 font-normal">
-                                            {departement.departement}
-                                        </td>
-                                        <td className="px-6 py-4 text-gris-1 font-normal">                                
-                                            {departement.total}
-                                        </td>
-                                    </tr>                                                       
-                                ))
-                            }                                                                               
-                        </tbody>
-                    </table>
-                </div>
+                <div className="absolute top-13 w-[97%] h-73.5 overflow-x-auto flex items-center justify-center">
+                    {
+                        isLoading ? (
+                            <div className="w-full h-full flex items-center justify-center">
+                                <MoonLoader size={24} color="#EEEEF0" />
+                            </div>
+                        ) : (
+                            <Pie 
+                                className="w-full h-full"
+                                data={{
+                                    labels,
+                                    datasets: [{
+                                        label: 'Nombre de visite',
+                                        data: datasets
+                                    }]
+                                }}
+                                options={{
+                                    maintainAspectRatio: false,  
+                                    plugins: {
+                                        legend: {
+                                            align: "center",
+                                            position: "bottom"
+                                        }                                        
+                                    }                                                                  
+                                }}
+                            />
+                        )
+                    }
+                </div>                
             </div>
             {
                 openExport &&

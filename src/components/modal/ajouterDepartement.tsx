@@ -52,7 +52,7 @@ const AjouterDepartement = ({isOpen, setIsOpen, departementId, refetch}: Props) 
                 className="relative p-4 rounded-3xl bg-gris-12 w-1/4 flex flex-col items-start justidy-center gap-4"
             >
                 <div className="sticky top-0 z-10 w-full flex items-center justify-between gap-6">
-                    <span className="text-lg text-gris-1 font-medium">{departementId ? "Modifier" : "Ajouter"} un département</span>
+                    <span className="text-base text-gris-1 font-medium">{departementId ? "Modifier" : "Ajouter"} un département</span>
                     <button type="button" onClick={() => setIsOpen(!isOpen)} className="border border-gris-11 size-6 rounded-full cursor-pointer flex items-center justify-center">
                         <X strokeWidth={2} className="size-4 stroke-gris-1"/>
                     </button>
@@ -64,7 +64,7 @@ const AjouterDepartement = ({isOpen, setIsOpen, departementId, refetch}: Props) 
                         value={departement}
                         onChange={(e) => setDepartement(e.target.value)}
                         type="text" 
-                        className="border border-transparent bg-gris-11/20 rounded-lg w-full py-3 px-2 text-base text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" placeholder="Saisir le departement..." 
+                        className="border border-transparent bg-gris-11/30 rounded-lg w-full py-2.5 px-2 text-sm text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" placeholder="Saisir le departement..." 
                     />
                 </div>
                 {
@@ -76,7 +76,7 @@ const AjouterDepartement = ({isOpen, setIsOpen, departementId, refetch}: Props) 
                         <button
                             disabled={isPendingAdd || isPendingUpdate}                    
                             type="submit" 
-                            className="py-2 px-4 w-full rounded-lg bg-bleu-9 cursor-pointer text-gris-12 text-lg font-medium transion-all duration-200 hover:bg-bleu-8"
+                            className="py-2.5 px-4 w-full rounded-lg bg-bleu-9 cursor-pointer text-gris-12 text-sm font-medium transion-all duration-200 hover:bg-bleu-8"
                         >
                             Soumettre
                         </button>                

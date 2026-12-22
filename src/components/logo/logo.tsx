@@ -4,14 +4,12 @@ interface Props {
 }
 
 const Logo = ({isOpen}: Props) => {
-
-
     return (
         <div className=" mb-6 flex items-center justify-center gap-2">
-            <div className="bg-bleu-9 size-9 aspect-square rounded-xl flex items-center justify-center text-2xl text-bleu-12 font-bold">
-                G
+            <div className="rounded-xl size-11 bg-gris-12 flex items-center justify-center overflow-hidden">
+                <img src="/logo.png" alt="logo visital" className="size-11 object-cover" />
             </div>
-            <span className={`text-2xl text-gris-12 font-semibold max-lg:text-xl ${!isOpen ? "hidden" : "block"}`}>G-VISITE</span>
+            <span className={`text-xl text-gris-12 font-semibold max-lg:text-xl ${!isOpen ? "hidden" : "block"}`}>Vistal</span>
         </div>
     )
 }

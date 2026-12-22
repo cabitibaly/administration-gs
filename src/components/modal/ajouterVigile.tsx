@@ -142,9 +142,9 @@ const AjouterVigile = ({isOpen, setIsOpen, refetch, vigileId}: Props) => {
                             className="relative pt-4 rounded-3xl bg-gris-12 w-1/2 h-full flex flex-col items-start justidy-center gap-2"
                         >
                             <div className="sticky top-0 z-10 border-b border-gris-11 px-3 pb-3 w-full flex items-center justify-between gap-6">
-                                <span className="text-xl text-gris-1 font-medium">{vigileId ? "Modifier" : "Ajouter"} une vigile</span>
+                                <span className="text-base text-gris-1 font-medium">{vigileId ? "Modifier" : "Ajouter"} une vigile</span>
                                 <button type="button" onClick={() => setIsOpen(!isOpen)} className="cursor-pointer">
-                                    <X strokeWidth={2} className="size-6 stroke-gris-1"/>
+                                    <X strokeWidth={2} className="size-5 stroke-gris-1"/>
                                 </button>
                             </div>
                             <div className="overflow-y-auto px-4 flex-1 w-full flex flex-col items-start justify-start gap-4">
@@ -154,14 +154,14 @@ const AjouterVigile = ({isOpen, setIsOpen, refetch, vigileId}: Props) => {
                                         <button
                                             type="button"
                                             onClick={() => setIsManual(true)}
-                                            className={`cursor-pointer border border-transparent px-4 py-2.5 w-1/2 rounded-lg tetx-lg font-medium transition duration-200 ${ isManual ?  "bg-bleu-9 text-bleu-12 hover:bg-bleu-8" : "bg-transparent text-gris-10 hover:border-bleu-9 hover:text-bleu-9"}`}
+                                            className={`cursor-pointer border border-transparent px-4 py-2 w-1/2 rounded-lg text-sm font-medium transition duration-200 ${ isManual ?  "bg-bleu-9 text-gris-12 hover:bg-bleu-8" : "bg-transparent text-gris-10 hover:border-bleu-9 hover:text-bleu-9"}`}
                                         >
                                             Saisie manuelle
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => setIsManual(false)}
-                                            className={`cursor-pointer border border-transparent px-4 py-2.5 w-1/2 rounded-lg tetx-lg font-medium transition duration-200 ${ !isManual ?  "bg-bleu-9 text-bleu-12 hover:bg-bleu-8" : "bg-transparent text-gris-10 hover:border-bleu-9 hover:text-bleu-9"}`}
+                                            className={`cursor-pointer border border-transparent px-4 py-2 w-1/2 rounded-lg text-sm font-medium transition duration-200 ${ !isManual ?  "bg-bleu-9 text-gris-12 hover:bg-bleu-8" : "bg-transparent text-gris-10 hover:border-bleu-9 hover:text-bleu-9"}`}
                                         >
                                             Importer un fichier
                                         </button>
@@ -184,7 +184,7 @@ const AjouterVigile = ({isOpen, setIsOpen, refetch, vigileId}: Props) => {
                                     disabled={isPendingAdd || isPendingImport || isPendingUpdate}
                                     type="button"
                                     onClick={() => setIsOpen(!isOpen)}
-                                    className="cursor-pointer text-rouge text-lg font-medium underline underline-offset-4"
+                                    className="cursor-pointer text-rouge text-sm font-medium underline underline-offset-4"
                                 >
                                     Annuler
                                 </button>
@@ -198,7 +198,7 @@ const AjouterVigile = ({isOpen, setIsOpen, refetch, vigileId}: Props) => {
                                         <button
                                             disabled={isPendingAdd || isPendingImport || isPendingUpdate}
                                             type="submit" 
-                                            className={`py-2 px-4 rounded-xl bg-bleu-9 cursor-pointer text-gris-12 text-lg font-medium hover:bg-bleu-8 transion-all duration-200`}
+                                            className={`py-2 px-4 rounded-lg bg-bleu-9 cursor-pointer text-gris-12 text-sm font-medium hover:bg-bleu-8 transion-all duration-200`}
                                         >
                                             Soumettre                                               
                                         </button>
