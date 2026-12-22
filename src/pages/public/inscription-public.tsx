@@ -51,7 +51,7 @@ const InscriptionPublic = () => {
                     dispatch={dispatch}  
                     isUpdating={false}                  
                 />
-                <span className="self-start text-sm font-normal text-rouge">NB: tous les champs sont obligatoires</span>
+                <span className="self-start text-sm font-normal text-rouge">NB : Veuillez renseigner soit l’adresse e-mail, soit le numéro de téléphone.</span>
                 {        
                     isPending ? (
                         <div className={`py-2 px-4 rounded-xl bg-bleu-9`}>                                                    
@@ -62,7 +62,7 @@ const InscriptionPublic = () => {
                         <button
                             disabled={isPending}
                             type="submit" 
-                            className={`py-2 px-4 rounded-xl bg-bleu-9 cursor-pointer w-full text-gris-12 text-lg font-medium hover:bg-bleu-8 transion-all duration-200`}
+                            className={`py-2.5 px-4 rounded-lg bg-bleu-9 cursor-pointer w-full text-gris-12 text-sm font-medium hover:bg-bleu-8 transion-all duration-200`}
                         >
                             S'inscrire                                               
                         </button>
