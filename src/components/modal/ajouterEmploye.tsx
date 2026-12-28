@@ -144,7 +144,7 @@ const AjouterEmploye = ({isOpen, setIsOpen, refetch, employeId}: Props) => {
                                 {        
                                     isPendingAdd || isPendingImport || isPendingUpdate ? (
                                         <div className={`py-2 px-4 rounded-xl bg-bleu-9`}>                                                    
-                                            <MoonLoader color='#EEEEF0' size={24} />
+                                            <MoonLoader color='#EEEEF0' size={16} />
                                         </div>
 
                                     ) : (

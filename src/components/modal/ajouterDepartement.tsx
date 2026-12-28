@@ -70,7 +70,7 @@ const AjouterDepartement = ({isOpen, setIsOpen, departementId, refetch}: Props) 
                 {
                     isPendingAdd || isPendingUpdate ? (
                         <div className={`py-2 px-4 rounded-xl bg-bleu-9 w-full flex items-center justify-center`}>                                                    
-                            <MoonLoader color='#EEEEF0' size={24} />
+                            <MoonLoader color='#EEEEF0' size={16} />
                         </div>
                     ) : (
                         <button

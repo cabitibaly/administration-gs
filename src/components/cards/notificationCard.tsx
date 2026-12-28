@@ -28,7 +28,7 @@ const NotificationCard = ({notification}: NotificationCardProps) => {
                     >
                         {
                             isPendingHasRead ? (
-                                <MoonLoader size={20} color="#EEEEF0" />                        
+                                <MoonLoader size={16} color="#EEEEF0" />                        
                             ) : (
                                 "Marquer comme lu"       
                             )                         
@@ -37,11 +37,11 @@ const NotificationCard = ({notification}: NotificationCardProps) => {
                     <button
                         disabled={isPendingDelete} 
                         onClick={() => supprimerNotification(notification.id)} 
-                        className="cursor-pointer px-3 py-1.5 bg-rouge/20 rounded-lg text-sm text-rouge font-medium transition duration-200 hover:bg-rouge/30"
+                        className="cursor-pointer px-3 py-1.5 bg-rouge16 rounded-lg text-sm text-rouge font-medium transition duration-200 hover:bg-rouge/30"
                     >
                         {
                             isPendingDelete ? (
-                                <MoonLoader size={20} color="#EEEEF0" />                        
+                                <MoonLoader size={16} color="#EEEEF0" />                        
                             ) : (
                                 "Supprimer"       
                             )                         
