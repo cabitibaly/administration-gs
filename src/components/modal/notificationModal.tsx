@@ -17,10 +17,10 @@ const NotificationModal = ({isOpen, setIsOpen}: Props) => {
 
     return (
         <div ref={ref} className="absolute top-19 right-8 z-10 border border-gris-11 overflow-auto w-2/5 h-[85.5vh] bg-gris-12 rounded-2xl flex flex-col items-start justify-start">
-            <div className="sticky top-0 z-10 border-b border-gris-11 p-4 w-full flex items-center justify-between gap-6">
-                <span className="text-xl text-gris-1 font-medium">Notifications</span>
+            <div className="sticky top-0 z-10 border-b border-gris-11 px-4 pt-4 pb-4 w-full flex items-center justify-between gap-6">
+                <span className="text-base text-gris-1 font-medium">Notifications</span>
                 <button onClick={() => setIsOpen(!isOpen)} className="cursor-pointer">
-                    <X strokeWidth={1.5} className="size-6 stroke-gris-1"/>
+                    <X strokeWidth={1.5} className="size-5 stroke-gris-1"/>
                 </button>
             </div>
             {
@@ -31,7 +31,7 @@ const NotificationModal = ({isOpen, setIsOpen}: Props) => {
                 ) : (
                     notifications.length == 0 ? (
                         <div className="w-full h-full flex items-center justify-center">                            
-                            <span className="text-lg text-gris-1 font-medium">Aucune notification</span>
+                            <span className="text-base text-gris-1 font-medium">Aucune notification</span>
                         </div>
                     ) : (
                         notifications.map(notif => (

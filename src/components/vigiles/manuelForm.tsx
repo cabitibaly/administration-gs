@@ -38,19 +38,19 @@ const ManualForm = ({vigile, dispatch, isUpdating}: ManualFormProps) => {
     return (
         <div className="w-full flex flex-col items-center justify-start gap-6">            
             <div className="w-full flex flex-col items-start justify-start gap-2">
-                <label htmlFor="poste-carte" className="text-lg text-gris-8 font-medium">Poste de garde</label>
+                <label htmlFor="poste-carte" className="text-sm text-gris-8 font-medium">Poste de garde</label>
                 <input 
                     id="poste-carte"
                     value={vigile.posteDeGarde}
                     onChange={(e) => dispatch({ type: "SET_POSTE_DE_GARDE", payload: e.target.value })}
                     type="text" 
                     required
-                    className="border border-transparent bg-gris-11/20 rounded-xl w-full py-3 px-2 text-base text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" 
+                    className="border border-transparent bg-gris-11/30 rounded-lg w-full py-2.5 px-2 text-sm text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" 
                     placeholder="Saisir le poste de garde..." 
                 />
             </div>
             <div className="w-full flex flex-col items-start justify-start gap-2">
-                <span className="text-lg text-gris-8 font-medium">Entreprise</span>
+                <span className="text-sm text-gris-8 font-medium">Entreprise</span>
                 <DropdownData 
                     data={entreprises}
                     getLabel={(entreprise) => entreprise.nom}
@@ -67,74 +67,74 @@ const ManualForm = ({vigile, dispatch, isUpdating}: ManualFormProps) => {
             </div>
             <div className="w-full flex items-center justify-center gap-6">
                 <div className="w-1/2 flex flex-col items-start justify-start gap-2">
-                    <label htmlFor="heure-debut" className="text-lg text-gris-8 font-medium">Heure de début de garde</label>
+                    <label htmlFor="heure-debut" className="text-sm text-gris-8 font-medium">Heure de début de garde</label>
                     <input
                         value={convertDateToTime(vigile.heureDebutGarde)} 
                         onChange={(e) => handleChangeHeure(e, true)}
                         id="heure-debut" 
                         type="time" 
-                        className="border border-transparent bg-gris-11/20 rounded-xl w-full py-3 px-2 text-base text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" placeholder="Saisir l'heure de fin de garde..." 
+                        className="border border-transparent bg-gris-11/30 rounded-lg w-full py-2.5 px-2 text-sm text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" placeholder="Saisir l'heure de fin de garde..." 
                     />
                 </div>
                 <div className="w-1/2 flex flex-col items-start justify-start gap-2">
-                    <label htmlFor="heure-fin" className="text-lg text-gris-8 font-medium">Heure de fin de garde</label>
+                    <label htmlFor="heure-fin" className="text-sm text-gris-8 font-medium">Heure de fin de garde</label>
                     <input
                         value={convertDateToTime(vigile.heureFinGarde)} 
                         onChange={(e) => handleChangeHeure(e, false)}
                         id="heure-fin" 
                         type="time" 
-                        className="border border-transparent bg-gris-11/20 rounded-xl w-full py-3 px-2 text-base text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" placeholder="Saisir l'heure de fin de garde..." 
+                        className="border border-transparent bg-gris-11/30 rounded-lg w-full py-2.5 px-2 text-sm text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" placeholder="Saisir l'heure de fin de garde..." 
                     />
                 </div>
             </div>
             <div className="w-full flex items-center justify-center gap-6">
                 <div className="w-1/2 flex flex-col items-start justify-start gap-2">
-                    <label htmlFor="nom" className="text-lg text-gris-8 font-medium">Nom</label>
+                    <label htmlFor="nom" className="text-sm text-gris-8 font-medium">Nom</label>
                     <input 
                         id="nom"
                         value={vigile.nom}
                         onChange={(e) => dispatch({ type: "SET_NOM", payload: e.target.value })}
                         type="text"
                         required 
-                        className="border border-transparent bg-gris-11/20 rounded-xl w-full py-3 px-2 text-base text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" 
+                        className="border border-transparent bg-gris-11/30 rounded-lg w-full py-2.5 px-2 text-sm text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" 
                         placeholder="Saisir le nom..." 
                     />
                 </div>
                 <div className="w-1/2 flex flex-col items-start justify-start gap-2">
-                    <label htmlFor="prenom" className="text-lg text-gris-8 font-medium">Prénom</label>
+                    <label htmlFor="prenom" className="text-sm text-gris-8 font-medium">Prénom</label>
                     <input 
                         id="prenom" 
                         value={vigile.prenom}
                         onChange={(e) => dispatch({ type: "SET_PRENOM", payload: e.target.value })}
                         type="text"
                         required 
-                        className="border border-transparent bg-gris-11/20 rounded-xl w-full py-3 px-2 text-base text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" 
+                        className="border border-transparent bg-gris-11/30 rounded-lg w-full py-2.5 px-2 text-sm text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10" 
                         placeholder="Saisir le prénom..." 
                     />
                 </div>
             </div>    
             <div className="w-full flex items-center justify-center gap-6">
                 <div className="w-1/2 flex flex-col items-start justify-start gap-2">
-                    <label htmlFor="telephone" className="text-lg text-gris-8 font-medium">Téléphone</label>
+                    <label htmlFor="telephone" className="text-sm text-gris-8 font-medium">Téléphone</label>
                     <input 
                         id="telephone"
                         disabled={isUpdating}
                         value={vigile.telephone}
                         onChange={(e) => dispatch({ type: "SET_TELEPHONE", payload: e.target.value })}
                         type="text"                         
-                        className={`border border-transparent bg-gris-11/20 rounded-xl w-full py-3 px-2 text-base text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10 ${isUpdating ? "cursor-not-allowed" : ""}`}
+                        className={`border border-transparent bg-gris-11/30 rounded-lg w-full py-2.5 px-2 text-sm text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10 ${isUpdating ? "cursor-not-allowed" : ""}`}
                         placeholder="Saisir le téléphone..." 
                     />
                 </div>
                 <div className="w-1/2 flex flex-col items-start justify-start gap-2">
-                    <label htmlFor="email" className="text-lg text-gris-8 font-medium">Email</label>
+                    <label htmlFor="email" className="text-sm text-gris-8 font-medium">Email</label>
                     <input 
                         id="email"
                         disabled={isUpdating}                        
                         value={vigile.email}
                         onChange={(e) => dispatch({ type: "SET_EMAIL", payload: e.target.value })}
                         type="email"                        
-                        className={`border border-transparent bg-gris-11/20 rounded-xl w-full py-3 px-2 text-base text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10 ${isUpdating ? "cursor-not-allowed" : ""}`}
+                        className={`border border-transparent bg-gris-11/30 rounded-lg w-full py-2.5 px-2 text-sm text-gris-1 outline-0 focus:border-gris-8 focus:ring-gris-8 placeholder:text-gris-10 ${isUpdating ? "cursor-not-allowed" : ""}`}
                         placeholder="Saisir le mail..." 
                     />
                 </div>
