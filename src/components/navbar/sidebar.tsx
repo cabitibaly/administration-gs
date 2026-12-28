@@ -20,8 +20,8 @@ const Sidebar = () => {
 
     return (
         <div className={`relative p-4 h-screen bg-bleu-1 flex flex-col items-start justify-start gap-4 transition-all duration-100 ease-out`}>
-            <button onClick={() => setIsOpen(!isOpen)} className={`cursor-pointer absolute top-4 -right-4 z-20 rounded-full size-8 bg-bleu-10 flex items-center justify-center transition duration-200 ease-linear max-896:hidden ${!isOpen ? "rotate-180" : ""}`}>
-                <ChevronLeft className="size-6 stroke-gris-12" />
+            <button onClick={() => setIsOpen(!isOpen)} className={`cursor-pointer absolute top-6 -right-4 z-20 rounded-full size-7 bg-bleu-10 flex items-center justify-center transition duration-200 ease-linear max-896:hidden ${!isOpen ? "rotate-180" : ""}`}>
+                <ChevronLeft className="size-4.5 stroke-gris-12" />
             </button>          
             <Logo isOpen={isOpen} />
             <div className="flex flex-col items-start justify-start gap-2">

@@ -6,6 +6,7 @@ import VisiteEnCoursCard from "../cards/visiteEnCoursCard"
 import DepartementsLePlusVisitesCard from "../cards/DepartementsLePlusVisites"
 import { useFetchStats } from "../../hooks/stats/useFetchStats"
 import EmployeLePlusVisiteCard from "../cards/EmployeLePlusVisite"
+import { ToastContainer } from "react-toastify"
 
 const DashboardBody = () => {      
     const { 
@@ -20,6 +21,7 @@ const DashboardBody = () => {
 
     return (
         <div className="w-full flex flex-col items-start justify-start gap-4">
+            <div className="absolute top-0"><ToastContainer /></div>
             <Topbar pathname="Tableau de bord" />
             <div className="px-8 overflow-x-hidden overflow-y-auto h-[85.5vh] w-full flex flex-col items-start justify-start gap-4">
                 <div className="rounded-2xl w-full shrink-0 carousel carousel-horizontal space-x-4">
@@ -51,7 +53,10 @@ const DashboardBody = () => {
                 </div>
                 <div className="rounded-2xl w-full shrink-0 flex items-start justify-start gap-4">
                     <EmployeLePlusVisiteCard employes={visitesParEmploye!} />  
-                    <DepartementsLePlusVisitesCard departements={departementLePlusVisite!} />
+                    <DepartementsLePlusVisitesCard 
+                        departements={departementLePlusVisite!} 
+                        isLoading={isLoading}
+                    />
                 </div>
             </div>
         </div>

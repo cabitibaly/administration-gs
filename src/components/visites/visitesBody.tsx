@@ -2,7 +2,7 @@ import { ToastContainer } from "react-toastify"
 import Topbar from "../navbar/topbar"
 import { useState } from "react"
 import DropdownEtat from "../dropdowns/dropdownEtat"
-import { Check } from "lucide-react"
+import { Check, Upload } from "lucide-react"
 import VisiteLigne from "../cards/visiteLigne"
 import Datepicker from "../date-picker/datepicker"
 import VisiteDetails from "../modal/visiteDetails"
@@ -10,11 +10,13 @@ import { useFetchVisites } from "../../hooks/visites/useFetchVisites"
 import { formatEtatForDB } from "../../utils/formatEtat"
 import { useOnReachEnd } from "../../hooks/scroll/useOnReachEnd"
 import { MoonLoader } from "react-spinners"
+import ExportModal from "../modal/exportModal"
 
 const VisitesBody = () => {    
     const [etat, setEtat] = useState<string>("")
     const [date, setDate] = useState<Date | undefined>()
     const [isOpen, setIsOpen] = useState<boolean>(false);
+    const [openExport, setOpenExport] = useState<boolean>(false);
     const [visiteId, setVisiteId] = useState<number | null>(null);
     const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
     const { visites, handleLoadMore, hasNextPage, isLoading } = useFetchVisites(date?.toISOString(), formatEtatForDB(etat));
@@ -25,8 +27,8 @@ const VisitesBody = () => {
             <div className="absolute top-0"><ToastContainer /></div>
             <Topbar pathname="Visites" />        
             <div className="px-8 overflow-x-hidden overflow-y-auto h-[85.5vh] w-full flex flex-col items-start justify-start gap-4">
-                <div className="border-t border-gris-6/20 pt-4 w-full shrink-0 flex items-start justify-start space-x-4">
-                    <div className="w-auto flex items-center justify-center gap-4 max-[1136px]:hidden">
+                <div className="border-t border-gris-6/20 pt-3 w-full shrink-0 flex items-start justify-between space-x-4">
+                    <div className="w-auto flex items-center justify-center gap-4">
                         <DropdownEtat etat={etat} setEtat={setEtat} />
                         <Datepicker 
                             date={date}
@@ -37,11 +39,18 @@ const VisitesBody = () => {
                                 setEtat("")
                                 setDate(undefined)                                
                             }} 
-                            className="cursor-pointer px-4 py-2 bg-bleu-9 rounded-xl tetx-lg text-bleu-12 font-medium transition duration-200 hover:bg-bleu-11"
+                            className="cursor-pointer px-3 py-1.5 bg-bleu-9 rounded-lg tetx-sm text-gris-12 font-medium transition duration-200 hover:bg-bleu-11"
                         >
                             Réinitialiser
                         </button>                                                                      
-                    </div> 
+                    </div>
+                    <button 
+                        onClick={() => setOpenExport(!openExport)} 
+                        className="border border-bleu-9 cursor-pointer px-3 py-1.25 bg-transparent rounded-lg transition duration-200 flex items-center justify-between space-x-2 group hover:bg-bleu-11 hover:border-transparent"
+                    >
+                        <Upload size={16} color="#0C7DEF" strokeWidth={1.5} className="group-hover:stroke-gris-12" />
+                        <span className="tetx-sm text-bleu-9 font-medium transition duration-200 group-hover:text-gris-12">Exporter</span>
+                    </button>
                 </div>
                 <div className="border border-bleu-11 w-full flex-1 relative rounded-3xl overflow-x-auto shrink-0">                            
                     {        
@@ -55,8 +64,8 @@ const VisitesBody = () => {
                                         <span className="text-lg text-gris-1 font-medium">Aucune visite</span>
                                     </div>
                                 ) : (    
-                                        <table className="absolute top-0 left-0 w-full text-base text-left text-gris-12">
-                                            <thead className="text-base text-bleu-9 uppercase bg-tranparent">
+                                        <table className="absolute top-0 left-0 w-full text-sm text-left text-gris-12">
+                                            <thead className="text-sm text-bleu-9 uppercase bg-tranparent">
                                                 <tr>
                                                     <th scope="col" className="p-4">
                                                         <div className="flex items-center">
@@ -115,6 +124,16 @@ const VisitesBody = () => {
                         setIsOpen={setIsOpen} 
                         visiteId={visiteId}
                     />
+            }
+
+            {
+                openExport &&
+                <ExportModal 
+                    isOpen={openExport}
+                    setIsOpen={setOpenExport}
+                    url="/visites/export"
+                    entite="visite"
+                />
             }
         </div>
     )
